@@ -26,4 +26,4 @@ Built in Ottawa, Ontario, Canada by **Don Turton** — designed for everyday Win
 ---
 
 ## ☕ Support Independent Development
-ClearNet Inspector V5.0 is **100% free** with zero ads or subscriptions. If it helps keep your home PC safer, you can support ongoing development at **[https://ko-fi.com](https://ko-fi.com)**.
+ClearNet Inspector V5.0 is **100% free** with zero ads or subscriptions. If it helps keep your home PC safer, you can support ongoing development at **[https://ko-fi.com/clearnetinspector](https://ko-fi.com/clearnetinspector)**.
