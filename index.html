@@ -715,8 +715,11 @@ function openDownloadModal(fileName, fileType) {
     return;
   }
   document.getElementById("modalHeading").innerHTML = "Your Download Has Started!" + checkBadge;
-  document.getElementById("modalCallout").innerHTML = "<span>↗</span> Look at the top-right corner of your browser for <strong>" + fileName + "</strong>";
-  document.getElementById("modalInstructions").innerHTML = "<li>Wait a few seconds for the download circle at the top-right of your browser to finish.</li><li>Click directly on <strong>" + fileName + "</strong> to open it.</li><li>If Windows shows a blue box, click <strong>More info</strong> and then click <strong>Run anyway</strong>.</li>";
+  document.getElementById("modalCallout").innerHTML = "<span>↗</span> <strong>Step 1:</strong> Look at the top-right corner of Chrome and click on <strong>" + fileName + "</strong>";
+  document.getElementById("modalInstructions").innerHTML =
+    "<li><strong>What Happens Next:</strong> Windows will cover your screen with a <strong>Blue Box</strong> saying <em>\"Windows protected your PC\"</em>. <strong>This is normal!</strong></li>" +
+    "<li style='list-style:none;margin:10px 0;background:#1D4ED8;color:#FFFFFF;padding:12px 16px;border-radius:10px;border:2px solid #93C5FD;'><strong>Blue Box Guide:</strong> First click <u>More info</u> (on the left) &rarr; Then click <strong>[ Run anyway ]</strong> (at the bottom).</li>" +
+    "<li><strong>Step 3:</strong> ClearNet Inspector's voice setup will start talking you through the rest!</li>";
   document.getElementById("downloadModal").classList.add("open");
 }
 
@@ -755,6 +758,7 @@ document.addEventListener("keydown", function (e) { if (e.key === "Escape") clos
 </script>
 </body>
 </html>
+
 
 
 
