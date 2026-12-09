@@ -705,7 +705,7 @@ function speakText(text) {
 }
 
 function speakFullPage() {
-  speakText("Welcome to ClearNet Inspector Version 5.0. ClearNet Inspector is a free, voice-guided safety checkup for your Windows 10 or Windows 11 computer. Here is how to install in 3 simple steps. Step 1: Click the big green download button on this page. Step 2: Look at the top-right corner of Chrome and click the round gray folder button beside the program name to open your Downloads folder. Inside that folder, double-click ClearNet Inspector V 5 Setup dot E X E to install. Step 3: When Windows shows a blue box, click More info, and then click Run anyway.");
+  speakText("Welcome to ClearNet Inspector Version 5.0. ClearNet Inspector is a free, voice-guided safety checkup for your Windows 10 or Windows 11 computer. Here is how to install in 3 simple steps. Step 1: Click the big green download button on this page. Step 2: Look at the top-right corner of Chrome and click the folder button beside the program name to open your Downloads folder. Inside that folder, double-click ClearNet Inspector V 5 Setup to install. Step 3: When Windows shows a blue box, click More info, and then click Run anyway.");
 }
 
 function openDownloadModal(fileName, fileType) {
@@ -744,7 +744,7 @@ function speakModalSteps() {
   const isPdf = document.getElementById("modalHeading").innerText.indexOf("PDF") >= 0;
   const msg = isPdf
     ? "Your PDF guide download has started! Look at the top-right corner of Chrome and click the round gray folder button beside the file name, or click the file name directly to open and read your guide."
-    : "Your download has started! Look at the top-right corner of Chrome and click the round gray folder button beside the program name to open your Downloads folder. Inside that folder, double-click ClearNet Inspector V 5 Setup dot E X E to install. When Windows shows a blue box, first click More info on the left, then click Run anyway at the bottom.";
+    : "Your download has started! Look at the top-right corner of Chrome and click the folder button beside the program name to open your Downloads folder. Inside that folder, double-click ClearNet Inspector V 5 Setup to install. When Windows shows a blue box, first click More info on the left, then click Run anyway at the bottom.";
   const u = new SpeechSynthesisUtterance(msg);
   u.rate = 0.94;
   if (btn) btn.innerHTML = "⏹ Stop Reading Out Loud";
@@ -757,6 +757,7 @@ document.addEventListener("keydown", function (e) { if (e.key === "Escape") clos
 </script>
 </body>
 </html>
+
 
 
 
