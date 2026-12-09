@@ -38,13 +38,14 @@
     <h1><img src="ClearNet.ico" alt="ClearNet Shield" style="height:48px; vertical-align:middle; margin-right:12px; margin-top:-6px;">Clear<span>Net</span> Inspector V5.0</h1>
     <div class="lead">Simple, Spoken Computer Safety for Seniors &amp; Families</div>
     <p class="desc">Protects your Windows 10 or Windows 11 computer with calm, clear voice guidance and large color safety shields—with zero subscriptions and zero confusing tech jargon.</p>
-    <a class="big-btn" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_Inspector_V5.0_Setup.exe">Click Here to Download Free (Windows)</a>
+    <a class="big-btn" onclick="showTip('Your Download Has Started!','1. Look at the top-right corner of your browser for <b>ClearNet_Inspector_V5.0_Setup.exe</b> (or press <b>Ctrl + J</b>).<br>2. Double-click the file to start the voice-guided setup.<br>3. If Windows shows a blue box, click <b>More info</b> then <b>Run anyway</b>.','#4ADE80')" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_Inspector_V5.0_Setup.exe">Click Here to Download Free (Windows)</a>
     <div class="sub-note">Safe, Free Installer (3.21 MB) • Available in English, Français, Español &amp; 中文</div>
     <div class="btn-row">
-      <a class="sec-btn" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Senior_Accessibility_Brochure.pdf">Read Large-Print Senior Brochure (PDF)</a>
-      <a class="sec-btn" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Technical_Architecture_Brief.pdf">Technical Brief for IT Helpers (PDF)</a>
+      <a class="sec-btn" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Senior_Accessibility_Brochure.pdf" onclick="showTip('Your Senior Brochure PDF Is Downloading!','Look at the top-right corner of your browser (or press <b>Ctrl + J</b>) to open <b>ClearNet_V5_Senior_Accessibility_Brochure.pdf</b>.','#38BDF8')">Read Large-Print Senior Brochure (PDF)</a>
+      <a class="sec-btn" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Technical_Architecture_Brief.pdf" onclick="showTip('Your Technical Brief PDF Is Downloading!','Look at the top-right corner of your browser (or press <b>Ctrl + J</b>) to open <b>ClearNet_V5_Technical_Architecture_Brief.pdf</b>.','#38BDF8')">Technical Brief for IT Helpers (PDF)</a>
     </div>
   </div>
+  <div id="dl-msg" style="display:none; max-width:640px; margin:20px auto 0; background:#090D16; border:3px solid #4ADE80; border-radius:14px; padding:18px 22px; text-align:left; font-size:18px; color:#F8FAFC;"></div>
   <div class="step-box">
     <h2>How to Install in 3 Simple Steps</h2>
     <ol>
@@ -58,5 +59,6 @@
   <div class="card"><h2>Home Wi-Fi, USB &amp; Email Scam Guard + Emergency Lock</h2><p>Alerts you if a stranger joins your Wi-Fi, an unknown USB drive is plugged in, or a suspicious email arrives—and lets you lock down your internet with one click if a scammer tries to take over.</p></div>
   <div class="foot">Built in Ottawa, Ontario by <strong>Don Turton</strong> — former 1980s BBS SysOp &amp; senior living with disabilities.<br/>Questions or Feedback: <a href="mailto:clearnetinspector@gmail.com">clearnetinspector@gmail.com</a> &nbsp;•&nbsp; <a href="https://github.com/clearnetinspector/ClearNet-Inspector-V5">View GitHub Source</a></div>
 </div>
+<script>function showTip(t,m,c){var b=document.getElementById("dl-msg");b.style.borderColor=c;b.innerHTML="<div style=\"font-size:21px;font-weight:bold;color:"+c+";margin-bottom:6px;\">"+t+"</div>"+m;b.style.display="block";}</script>
 </body>
 </html>
