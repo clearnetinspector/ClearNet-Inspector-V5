@@ -6,10 +6,10 @@ Built in Ottawa, Ontario, Canada by **Don Turton** — designed for everyday Win
 ---
 
 ## 📥 Official Windows Download
-* **1-Click Windows Setup Installer:** Download **`ClearNet_Inspector_V5.0_Setup.exe`** (`3.28 MB`) from the [**GitHub Releases Page**](https://github.com)
+* **1-Click Windows Setup Installer:** Download **`ClearNet_Inspector_V5.0_Setup.exe`** (`3.21 MB`) from the [**GitHub Releases Page**](https://github.com)
 * **Official SHA-256 Checksum (`ClearNet_Inspector_V5.0_Setup.exe`):**
   ```text
-  DEFBF9EAE61F8E2EF019AF936FBB9E250039885A35D56683C7BA4EB745192395
+  0EF163B5625FC880DBA4FCBCA2E2C18F944686899729D22A2F200D16DA4772FA
   ```
 * **Also Available On:** [SourceForge](https://sourceforge.net) | [AlternativeTo](https://alternativeto.net)
 
