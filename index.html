@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="google" content="notranslate">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ClearNet Inspector V5.0 — Free Voice-Guided PC Safety Tool</title>
@@ -789,17 +790,32 @@ function speakPhoneTip(){
   stopPhoneTip();cnSpeaking=true;
   const b=document.getElementById("btnPhoneTip");if(b)b.textContent="⏹ Stop Voice";
   const sel=document.getElementById("selPhoneLang");const tl=sel?sel.value:"en";
-  try{localStorage.setItem("cn_lang",tl);}catch(e){}
+  try{sessionStorage.setItem("cn_lang",tl);}catch(e){}
   const txt=CN_TIPS[tl]||CN_TIPS["en"];const h=["translate","googleapis","com"].join(".");
   cnQ=(txt.match(/[^.!?。！？،]+[.!?。！？،]*/g)||[txt]).map(s=>s.trim()).filter(Boolean);
   const next=()=>{if(!cnQ.length||!cnSpeaking){stopPhoneTip();return;}const s=encodeURIComponent(cnQ.shift());cnAud.src="https://"+h+"/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+s;cnAud.onended=next;cnAud.onerror=()=>fallbackSys(tl,txt);cnAud.play().catch(()=>fallbackSys(tl,txt));};
   next();
 }
 </script><div id="google_translate_element" style="display:none"></div>
-<style>.goog-te-banner-frame.skiptranslate,body>.skiptranslate{display:none!important}body{top:0!important}</style>
+<div id="cnResetBar" style="display:none;position:sticky;top:0;z-index:9999;background:#1e3a8a;color:#fff;padding:10px 14px;text-align:center;font-weight:700;border-bottom:2px solid #38bdf8;">
+  <span>Language Active</span> &nbsp;
+  <button onclick="resetToEnglish()" style="background:#22c55e;color:#052e16;border:none;border-radius:8px;padding:6px 14px;font-weight:800;cursor:pointer;">🌐 Switch Back to English</button>
+</div>
+<style>.goog-te-banner-frame.skiptranslate,body>.skiptranslate,#goog-gt-tt{display:none!important}body{top:0!important}</style>
 <script>
+function resetToEnglish(){
+  try{sessionStorage.removeItem("cn_lang");localStorage.removeItem("cn_lang");}catch(e){}
+  document.cookie="googtrans=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/";
+  document.cookie="googtrans=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;domain="+location.hostname;
+  location.reload();
+}
 function setGoogLang(tl){
-  try{localStorage.setItem("cn_lang",tl);}catch(e){}
+  try{
+    localStorage.removeItem("cn_lang");
+    if(!tl||tl==="en"){sessionStorage.removeItem("cn_lang");}else{sessionStorage.setItem("cn_lang",tl);}
+  }catch(e){}
+  const bar=document.getElementById("cnResetBar");
+  if(bar)bar.style.display=(tl&&tl!=="en")?"block":"none";
   const val=(!tl||tl==="en")?"":"/en/"+tl;
   document.cookie="googtrans="+val+";path=/";
   document.cookie="googtrans="+val+";path=/;domain="+location.hostname;
@@ -809,14 +825,18 @@ function setGoogLang(tl){
 }
 function googleTranslateElementInit(){
   new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");
-  setTimeout(()=>{try{const s=localStorage.getItem("cn_lang");if(s&&s!=="en")setGoogLang(s);}catch(e){}},600);
+  setTimeout(()=>{try{const s=sessionStorage.getItem("cn_lang");if(s&&s!=="en")setGoogLang(s);}catch(e){}},500);
 }
 window.addEventListener("pageshow",(e)=>{
   try{
-    const s=localStorage.getItem("cn_lang");
-    if(!s)return;
+    const s=sessionStorage.getItem("cn_lang");
+    if(!s||s==="en"){
+      document.cookie="googtrans=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/";
+      const bar=document.getElementById("cnResetBar");if(bar)bar.style.display="none";
+      return;
+    }
     const applied=setGoogLang(s);
-    if(e.persisted && s!=="en" && !applied){location.reload();}
+    if(e.persisted && !applied){location.reload();}
   }catch(err){}
 });
 (function(){
