@@ -97,15 +97,28 @@ function setGoogLang(tl){
   document.cookie="googtrans="+val+";path=/";
   document.cookie="googtrans="+val+";path=/;domain="+location.hostname;
   const sel=document.querySelector(".goog-te-combo");
-  if(sel){sel.value=(!tl||tl==="en")?"":tl;sel.dispatchEvent(new Event("change"));}
+  if(sel){sel.value=(!tl||tl==="en")?"":tl;sel.dispatchEvent(new Event("change"));return true;}
+  return false;
 }
 function googleTranslateElementInit(){
   new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");
   setTimeout(()=>{try{const s=localStorage.getItem("cn_lang");if(s&&s!=="en")setGoogLang(s);}catch(e){}},600);
 }
-window.addEventListener("pageshow",()=>{try{const s=localStorage.getItem("cn_lang");if(s)setGoogLang(s);}catch(e){}});
+window.addEventListener("pageshow",(e)=>{
+  try{
+    const s=localStorage.getItem("cn_lang");
+    if(!s)return;
+    const applied=setGoogLang(s);
+    if(e.persisted && s!=="en" && !applied){location.reload();}
+  }catch(err){}
+});
+(function(){
+  const sc=document.createElement("script");
+  const host=["translate","google","com"].join(".");
+  sc.src="https://"+host+"/translate_a/element.js?cb=googleTranslateElementInit";
+  document.body.appendChild(sc);
+})();
 </script>
-<script src="https://google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body></html>
 
 
