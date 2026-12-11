@@ -59,6 +59,8 @@ const P_TXT={en:"Tap the green button below to save the Windows installer into y
 function applyTr(tl){const ps=document.getElementById("pSub");if(ps)ps.textContent=P_TXT[tl]||P_TXT.en;const t=TR[tl]||TR.en;document.querySelector("h1").textContent=t.h1;document.querySelector(".trust").textContent=t.tr;const b=document.getElementById("btnSpk");if(b&&!spk)b.textContent=t.spk;const h2s=document.querySelectorAll("h2");if(h2s[0])h2s[0].textContent=t.s1;if(h2s[1])h2s[1].textContent=t.s2;const dl=document.getElementById("btnDl");if(dl)dl.textContent=t.dl;const sts=document.querySelectorAll(".step");if(sts[0])sts[0].textContent=t.st1;if(sts[1])sts[1].textContent=t.st2;if(sts[2])sts[2].textContent=t.st3;const bk=document.querySelector("a.bk");if(bk)bk.textContent=t.bk;}
 const qp=new URLSearchParams(location.search).get("lang");if(qp&&TR[qp])sel.value=qp;
 sel.addEventListener("change",()=>{try{localStorage.setItem("cn_lang",sel.value);}catch(e){}applyTr(sel.value);});applyTr(sel.value);
-</script></body></html>
+</script><script>window.addEventListener("pageshow",()=>{try{const s=localStorage.getItem("cn_lang");if(s&&L.some(x=>x[0]===s)){sel.value=s;applyTr(s);}}catch(e){}});</script>
+</body></html>
+
 
 

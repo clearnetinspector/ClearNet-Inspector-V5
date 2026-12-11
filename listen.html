@@ -88,7 +88,9 @@ function speakSys(tl,txt){const match=pickBestVoice(tl);const u=new SpeechSynthe
 function speak(label,tl,txt){try{localStorage.setItem("cn_lang",tl);}catch(e){}const dlBtn=document.querySelector("a.dl");if(dlBtn){dlBtn.href="phone.html?lang="+encodeURIComponent(tl);if(DL_TXT[tl])dlBtn.textContent=DL_TXT[tl];}const ins=document.getElementById("inst");if(ins&&INST_TXT[tl])ins.textContent=INST_TXT[tl];const hd=HDR_TXT[tl];if(hd){const h1=document.querySelector("h1");if(h1)h1.textContent=hd[0];const tr=document.querySelector(".trust");if(tr)tr.textContent=hd[1];}stopAll();document.getElementById("now").textContent="🔊 Speaking: "+label;if(["ar","zh-CN","tl"].includes(tl)){playCloud(tl,txt);return;}const vs=speechSynthesis.getVoices();const match=vs.find(v=>v.lang.replace("_","-").toLowerCase().startsWith(tl.toLowerCase()));if(match){speakSys(tl,txt);}else{playCloud(tl,txt);}}
 speechSynthesis.onvoiceschanged=()=>{};const g=document.getElementById("langs");L.forEach(([fk,label,tl,txt])=>{const b=document.createElement("button");b.innerHTML='<svg class="flg" viewBox="0 0 36 24">'+F[fk]+'</svg><span>'+label+'</span>';b.onclick=()=>speak(label,tl,txt);g.appendChild(b);});
 window.addEventListener("load",()=>setTimeout(()=>speak("English","en","Welcome to the official ClearNet Inspector V5 page. You are in the right place. Tap your language flag to listen."),600));
-</script></body></html>
+</script><script>window.addEventListener("pageshow",()=>{try{const tl=localStorage.getItem("cn_lang");if(!tl)return;const dlBtn=document.querySelector("a.dl");if(dlBtn){dlBtn.href="phone.html?lang="+encodeURIComponent(tl);if(DL_TXT[tl])dlBtn.textContent=DL_TXT[tl];}const ins=document.getElementById("inst");if(ins&&INST_TXT[tl])ins.textContent=INST_TXT[tl];const hd=HDR_TXT[tl];if(hd){const h1=document.querySelector("h1");if(h1)h1.textContent=hd[0];const tr=document.querySelector(".trust");if(tr)tr.textContent=hd[1];}}catch(e){}});</script>
+</body></html>
+
 
 
 

@@ -795,8 +795,10 @@ function speakPhoneTip(){
   const next=()=>{if(!cnQ.length||!cnSpeaking){stopPhoneTip();return;}const s=encodeURIComponent(cnQ.shift());cnAud.src="https://"+h+"/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+s;cnAud.onended=next;cnAud.onerror=()=>fallbackSys(tl,txt);cnAud.play().catch(()=>fallbackSys(tl,txt));};
   next();
 }
-</script></body>
+</script><script>window.addEventListener("pageshow",()=>{try{const s=localStorage.getItem("cn_lang");if(s){const sel=document.getElementById("selPhoneLang");if(sel&&CN_TIPS[s])sel.value=s;applyPageLang(s);}}catch(e){}});</script>
+</body>
 </html>
+
 
 
 
