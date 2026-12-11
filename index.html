@@ -711,14 +711,16 @@ function syncGuideLinks(tl){
   if(!sv||!sd||!bv||!bd) return;
   if(!tl || tl==="en"){
     sv.href="ClearNet_V5_Senior_Accessibility_Brochure.pdf";
-    sd.href="https://github.com";
+    sd.href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Senior_Accessibility_Brochure.pdf";
+    sd.removeAttribute("download");
     bv.href="ClearNet_V5_Technical_Architecture_Brief.pdf";
-    bd.href="https://github.com";
+    bd.href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Technical_Architecture_Brief.pdf";
+    bd.removeAttribute("download");
   } else {
-    sv.href="senior-guide.html?lang="+encodeURIComponent(tl);
-    sd.href="senior-guide.html?lang="+encodeURIComponent(tl)+"&print=1";
-    bv.href="safety-brief.html?lang="+encodeURIComponent(tl);
-    bd.href="safety-brief.html?lang="+encodeURIComponent(tl)+"&print=1";
+    const sg = "pdfs/Senior_Guide_" + tl + ".pdf";
+    const sb = "pdfs/Safety_Brief_" + tl + ".pdf";
+    sv.href = sg; sd.href = sg; sd.setAttribute("download", "Senior_Guide_" + tl + ".pdf");
+    bv.href = sb; bd.href = sb; bd.setAttribute("download", "Safety_Brief_" + tl + ".pdf");
   }
 }
 function setGoogLang(tl){syncGuideLinks(tl);
@@ -762,11 +764,16 @@ window.addEventListener("pageshow",(e)=>{
 function openLocalizedGuide(e, type, mode){
   let tl = "en";
   try { tl = sessionStorage.getItem("cn_lang") || "en"; } catch(err) {}
-  if(!tl || tl === "en") return true; // Keep normal English PDF behavior
+  if(!tl || tl === "en") return true;
   e.preventDefault();
-  const page = (type === "senior") ? "senior-guide.html" : "safety-brief.html";
-  const url = page + "?lang=" + encodeURIComponent(tl) + (mode === "download" ? "&print=1" : "");
-  window.open(url, "_blank", "noopener,noreferrer");
+  const file = (type === "senior") ? ("pdfs/Senior_Guide_" + tl + ".pdf") : ("pdfs/Safety_Brief_" + tl + ".pdf");
+  if(mode === "download"){
+    const a = document.createElement("a");
+    a.href = file; a.download = file.split("/").pop();
+    document.body.appendChild(a); a.click(); a.remove();
+  } else {
+    window.open(file, "_blank", "noopener,noreferrer");
+  }
   return false;
 }
 </script>
