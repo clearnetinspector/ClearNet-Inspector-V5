@@ -578,119 +578,15 @@
       <div class="pdf-row" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:100%;">
         <div style="background:#0f172a;border:1px solid #334155;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
           <span style="font-weight:700;color:#f8fafc;">&#128196; Senior &amp; Family Guide:</span>
-          <a class="pdf-action-btn" href="ClearNet_V5_Senior_Accessibility_Brochure.pdf" onclick="return openLocalizedGuide(event,'senior','view')" target="_blank" rel="noopener noreferrer">&#128065; View on Screen</a>
-          <a class="pdf-action-btn" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Senior_Accessibility_Brochure.pdf" onclick="return openLocalizedGuide(event,'senior','download')" download>&#11015; Download PDF</a>
+          <a id="btnSeniorView" class="pdf-action-btn" href="ClearNet_V5_Senior_Accessibility_Brochure.pdf" target="_blank" rel="noopener noreferrer" onclick="return openLocalizedGuide(event,'senior','view')">&#128065; View on Screen</a>
+          <a id="btnSeniorDl" class="pdf-action-btn" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Senior_Accessibility_Brochure.pdf" onclick="return openLocalizedGuide(event,'senior','download')">&#11015; Download PDF</a>
         </div>
         <div style="background:#0f172a;border:1px solid #334155;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
           <span style="font-weight:700;color:#f8fafc;">&#128737; Technical Safety Brief:</span>
-          <a class="pdf-action-btn" href="ClearNet_V5_Technical_Architecture_Brief.pdf" onclick="return openLocalizedGuide(event,'brief','view')" target="_blank" rel="noopener noreferrer">&#128065; View on Screen</a>
-          <a class="pdf-action-btn" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Technical_Architecture_Brief.pdf" onclick="return openLocalizedGuide(event,'brief','download')" download>&#11015; Download PDF</a>
+          <a id="btnBriefView" class="pdf-action-btn" href="ClearNet_V5_Technical_Architecture_Brief.pdf" target="_blank" rel="noopener noreferrer" onclick="return openLocalizedGuide(event,'brief','view')">&#128065; View on Screen</a>
+          <a id="btnBriefDl" class="pdf-action-btn" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Technical_Architecture_Brief.pdf" onclick="return openLocalizedGuide(event,'brief','download')">&#11015; Download PDF</a>
         </div>
       </div>
-    </main>
-
-    <section class="section-card" aria-labelledby="installHeading">
-      <h2 class="section-title" id="installHeading">How to Install in 3 Simple Steps</h2>
-      <div class="steps-grid">
-        <div class="step-card step-1">
-          <div class="step-header">
-            <div class="step-circle">1</div>
-            <div class="step-tag">Step 1</div>
-          </div>
-          <h3 class="step-title">Click the Green Download Button</h3>
-          <p class="step-desc">
-            Click the big green button above. Your browser will save <strong>ClearNet_Inspector_V5.0_Setup.exe</strong> to your computer.
-          </p>
-        </div>
-
-        <div class="step-card step-2">
-          <div class="step-header">
-            <div class="step-circle">2</div>
-            <div class="step-tag">Step 2</div>
-          </div>
-          <h3 class="step-title">Open the Downloaded File</h3>
-          <p class="step-desc">
-            Look at the top-right corner of your web browser and click on <strong>ClearNet_Inspector_V5.0_Setup.exe</strong> to start setup.
-          </p>
-        </div>
-
-        <div class="step-card step-3">
-          <div class="step-header">
-            <div class="step-circle">3</div>
-            <div class="step-tag">Step 3</div>
-          </div>
-          <h3 class="step-title">Follow the Voice Setup</h3>
-          <p class="step-desc">
-            Click <strong>Next</strong> and <strong>Install</strong>. Once open, ClearNet Inspector will speak to guide you through your safety checkup.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="smartscreen-box" aria-labelledby="blueBoxHeading">
-      <h2 class="smartscreen-title" id="blueBoxHeading">
-        Why Windows May Show a Blue Box ("Windows protected your PC")
-      </h2>
-      <p class="smartscreen-text">
-        Because ClearNet Inspector is a brand-new, independent free tool created for seniors and families, Windows may show a blue safety screen the first time you open it. This is normal for new community software and does not mean there is a virus.
-      </p>
-      <div class="smartscreen-steps">
-        <strong>How to open it safely in 2 clicks:</strong>
-        <ol>
-          <li>On the blue Windows screen, click the underlined words <strong>More info</strong>.</li>
-          <li>A new button will appear at the bottom—click <strong>Run anyway</strong>.</li>
-        </ol>
-      </div>
-      <p class="smartscreen-text" style="margin-bottom: 0.5rem;">
-        <strong>Official File Fingerprint (SHA-256 Checksum):</strong>
-      </p>
-      <div class="sha-box">
-        Verify anytime on our official GitHub Releases page: github.com/clearnetinspector/ClearNet-Inspector-V5/releases
-      </div>
-    </section>
-
-    <footer class="footer">
-      <p>
-        Created by <strong>Don Turton</strong> in Ottawa, Canada — built with care for seniors, low-vision users, and everyday families.
-      </p>
-      <p style="margin-top: 0.4rem;">
-        View source code and releases on
-        <a href="https://github.com/clearnetinspector/ClearNet-Inspector-V5" target="_blank" rel="noopener">GitHub</a>.
-      </p>
-    </footer>
-  </div>
-
-  <div
-    class="modal-backdrop"
-    id="downloadModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalHeading"
-  >
-    <div class="modal-box">
-      <h2 class="modal-title" id="modalHeading">Your Download Has Started! <span id="inlineCheck" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#16A34A;color:#FFF;font-size:20px;vertical-align:middle;margin-left:8px;">✓</span></h2>
-
-      <div class="browser-arrow-callout" id="modalCallout">
-        <span>↗</span> Look at the top-right corner of your browser for <strong id="modalFileName">ClearNet_Inspector_V5.0_Setup.exe</strong>
-      </div>
-
-      <ol class="modal-list" id="modalInstructions">
-        <li>Wait a few seconds for the download circle at the top-right of your browser to finish.</li>
-        <li>Click directly on <strong id="modalFileNameStep">ClearNet_Inspector_V5.0_Setup.exe</strong> to open it.</li>
-        <li>If Windows shows a blue box, click <strong>More info</strong> and then click <strong>Run anyway</strong>.</li>
-      </ol>
-
-      <div class="modal-actions">
-        <button type="button" class="btn-speak-modal" onclick="speakModalSteps()">
-          🔊 Read These Steps Out Loud
-        </button>
-        
-        <button type="button" class="btn-close-modal" onclick="closeDownloadModal()">
-          Got It — Close Window
-        </button>
-      </div>
-    </div>
-  </div>
 
   <script>
 const checkBadge = ' <span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#16A34A;color:#FFF;font-size:20px;vertical-align:middle;margin-left:8px;">✓</span>';
@@ -809,7 +705,23 @@ function resetToEnglish(){
   document.cookie="googtrans=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;domain="+location.hostname;
   location.reload();
 }
-function setGoogLang(tl){
+function syncGuideLinks(tl){
+  const sv=document.getElementById("btnSeniorView"), sd=document.getElementById("btnSeniorDl");
+  const bv=document.getElementById("btnBriefView"),  bd=document.getElementById("btnBriefDl");
+  if(!sv||!sd||!bv||!bd) return;
+  if(!tl || tl==="en"){
+    sv.href="ClearNet_V5_Senior_Accessibility_Brochure.pdf";
+    sd.href="https://github.com";
+    bv.href="ClearNet_V5_Technical_Architecture_Brief.pdf";
+    bd.href="https://github.com";
+  } else {
+    sv.href="senior-guide.html?lang="+encodeURIComponent(tl);
+    sd.href="senior-guide.html?lang="+encodeURIComponent(tl)+"&print=1";
+    bv.href="safety-brief.html?lang="+encodeURIComponent(tl);
+    bd.href="safety-brief.html?lang="+encodeURIComponent(tl)+"&print=1";
+  }
+}
+function setGoogLang(tl){syncGuideLinks(tl);
   try{
     localStorage.removeItem("cn_lang");
     if(!tl||tl==="en"){sessionStorage.removeItem("cn_lang");}else{sessionStorage.setItem("cn_lang",tl);}
