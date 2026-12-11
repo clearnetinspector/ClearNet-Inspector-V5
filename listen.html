@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClearNet Inspector V5 — Listen in Your Language</title><style>
 body{margin:0;padding:18px;font-family:'Segoe UI',Arial,sans-serif;background:#0B1220;color:#FFF;text-align:center}
 .wrap{max-width:820px;margin:0 auto}.hero{background:#111C33;border:3px solid #2DD4BF;border-radius:16px;padding:18px}
@@ -56,9 +56,10 @@ const L=[
 ["kr","한국어","ko","클리어넷 인스펙터 V5에 오신 것을 환영합니다. 공식 안전 페이지입니다. Windows 10 및 11 컴퓨터용 무료 보안 도구로 사기 이메일과 Wi-Fi 위험을 확인하고 화면을 음성으로 읽어줍니다. 소프트웨어는 영어, 프랑스어, 스페인어, 중국어를 지원합니다."],
 ["jp","日本語","ja","ClearNet Inspector V5へようこそ。公式の安全なページです。Windows 10および11パソコン向けの無料安全チェックツールで、詐欺メールやWi-Fiの危険を確認し、画面を音声で読み上げます。ソフトは英語・フランス語・スペイン語・中国語に対応しています。"]
 ];
-let aud=null,q=[];function stopAll(){speechSynthesis.cancel();q=[];if(aud){aud.pause();aud=null;}document.getElementById("now").textContent="Stopped";}
-function playCloud(tl,txt){const h=["translate","googleapis","com"].join(".");const parts=txt.match(/[^.!?。！？]+[.!?。！？]*/g)||[txt];q=parts.map(s=>s.trim()).filter(Boolean);const next=()=>{if(!q.length)return;const s=encodeURIComponent(q.shift());aud=new Audio("https://"+h+"/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+s);aud.onended=next;aud.play().catch(()=>{});};next();}
-function speak(label,tl,txt){stopAll();document.getElementById("now").textContent="🔊 Speaking: "+label;const vs=speechSynthesis.getVoices();const match=vs.find(v=>v.lang.toLowerCase().startsWith(tl.toLowerCase()));if(match){const u=new SpeechSynthesisUtterance(txt);u.voice=match;u.lang=match.lang;u.rate=0.95;speechSynthesis.speak(u);}else{playCloud(tl,txt);}}
+const aud=new Audio();let q=[];function stopAll(){speechSynthesis.cancel();q=[];aud.pause();aud.currentTime=0;document.getElementById("now").textContent="Stopped";}
+function playCloud(tl,txt){const h=["translate","googleapis","com"].join(".");const parts=txt.match(/[^.!?。！？،]+[.!?。！？،]*/g)||[txt];q=parts.map(s=>s.trim()).filter(Boolean);const next=()=>{if(!q.length)return;const s=encodeURIComponent(q.shift());aud.src="https://"+h+"/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+s;aud.onended=next;aud.onerror=()=>speakSys(tl,txt);aud.play().catch(()=>speakSys(tl,txt));};next();}
+function speakSys(tl,txt){const vs=speechSynthesis.getVoices();const code=tl.toLowerCase().split("-")[0];const match=vs.find(v=>v.lang.replace("_","-").toLowerCase().startsWith(code)||(code==="tl"&&v.lang.toLowerCase().startsWith("fil")));const u=new SpeechSynthesisUtterance(txt);if(match){u.voice=match;u.lang=match.lang;}else{u.lang=tl;}u.rate=0.95;speechSynthesis.speak(u);}
+function speak(label,tl,txt){stopAll();document.getElementById("now").textContent="🔊 Speaking: "+label;if(["ar","zh-CN","tl"].includes(tl)){playCloud(tl,txt);return;}const vs=speechSynthesis.getVoices();const match=vs.find(v=>v.lang.replace("_","-").toLowerCase().startsWith(tl.toLowerCase()));if(match){speakSys(tl,txt);}else{playCloud(tl,txt);}}
 speechSynthesis.onvoiceschanged=()=>{};const g=document.getElementById("langs");L.forEach(([fk,label,tl,txt])=>{const b=document.createElement("button");b.innerHTML='<svg class="flg" viewBox="0 0 36 24">'+F[fk]+'</svg><span>'+label+'</span>';b.onclick=()=>speak(label,tl,txt);g.appendChild(b);});
 window.addEventListener("load",()=>setTimeout(()=>speak("English","en","Welcome to the official ClearNet Inspector V5 page. You are in the right place. Tap your language flag to listen."),600));
 </script></body></html>
