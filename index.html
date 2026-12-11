@@ -673,7 +673,7 @@
 
       <div class="modal-actions">
         <button type="button" class="btn-speak-modal" onclick="speakModalSteps()">
-          🔊 Read These Steps Out Loud
+          <div style="margin-top:12px;padding:10px 12px;background:#1E293B;border:2px solid #38BDF8;border-radius:10px;font-size:0.95rem"><strong>📱 Downloaded on your phone?</strong> Connect your phone to your Windows PC with a USB cable (or share the file from your phone's <strong>Downloads</strong> folder), copy <strong>ClearNet_Inspector_V5.0_Setup.exe</strong> to your computer, and double-click to install.</div><br><button type="button" onclick="speakPhoneTip()" style="margin:8px 0;padding:10px 16px;background:#0284C7;color:#FFF;border:none;border-radius:8px;font-weight:700;cursor:pointer">📱🔊 Speak Phone-to-PC Steps in My Language</button><br>🔊 Read These Steps Out Loud
         </button>
         <button type="button" class="btn-close-modal" onclick="closeDownloadModal()">
           Got It — Close Window
@@ -701,7 +701,7 @@ function toggleTextSize() {
 function stopSpeech() {
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   const sb = document.querySelector(".btn-speak-modal");
-  if (sb) sb.innerHTML = "🔊 Read These Steps Out Loud";
+  if (sb) sb.innerHTML = "<div style="margin-top:12px;padding:10px 12px;background:#1E293B;border:2px solid #38BDF8;border-radius:10px;font-size:0.95rem"><strong>📱 Downloaded on your phone?</strong> Connect your phone to your Windows PC with a USB cable (or share the file from your phone's <strong>Downloads</strong> folder), copy <strong>ClearNet_Inspector_V5.0_Setup.exe</strong> to your computer, and double-click to install.</div><br><button type="button" onclick="speakPhoneTip()" style="margin:8px 0;padding:10px 16px;background:#0284C7;color:#FFF;border:none;border-radius:8px;font-weight:700;cursor:pointer">📱🔊 Speak Phone-to-PC Steps in My Language</button><br>🔊 Read These Steps Out Loud";
 }
 
 function speakText(text) {
@@ -756,14 +756,17 @@ function speakModalSteps() {
   const u = new SpeechSynthesisUtterance(msg);
   u.rate = 0.94;
   if (btn) btn.innerHTML = "⏹ Stop Reading Out Loud";
-  u.onend = u.onerror = () => { if (btn) btn.innerHTML = "🔊 Read These Steps Out Loud"; };
+  u.onend = u.onerror = () => { if (btn) btn.innerHTML = "<div style="margin-top:12px;padding:10px 12px;background:#1E293B;border:2px solid #38BDF8;border-radius:10px;font-size:0.95rem"><strong>📱 Downloaded on your phone?</strong> Connect your phone to your Windows PC with a USB cable (or share the file from your phone's <strong>Downloads</strong> folder), copy <strong>ClearNet_Inspector_V5.0_Setup.exe</strong> to your computer, and double-click to install.</div><br><button type="button" onclick="speakPhoneTip()" style="margin:8px 0;padding:10px 16px;background:#0284C7;color:#FFF;border:none;border-radius:8px;font-weight:700;cursor:pointer">📱🔊 Speak Phone-to-PC Steps in My Language</button><br>🔊 Read These Steps Out Loud"; };
   window.speechSynthesis.speak(u);
 }
 
 document.getElementById("downloadModal").addEventListener("click", function (e) { if (e.target === this) closeDownloadModal(); });
 document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDownloadModal(); });
 </script>
-</body>
+<script>
+const CN_TIPS={en:"Downloaded on your phone? Connect your phone to your Windows computer with a USB cable, copy ClearNet Inspector Setup from your Downloads folder to your PC, and double click to install.",fr:"Téléchargé sur votre téléphone ? Connectez votre téléphone à votre ordinateur Windows avec un câble USB, copiez le fichier depuis votre dossier Téléchargements vers votre PC et double-cliquez pour installer.",es:"¿Descargado en su teléfono? Conecte su teléfono a su computadora Windows con un cable USB, copie el archivo desde su carpeta de Descargas a su PC y haga doble clic para instalar.","zh-CN":"已下载到手机？请用数据线将手机连接到 Windows 电脑，从手机下载文件夹中将安装程序复制到电脑，然后双击安装。",ar:"هل قمت بالتنزيل على هاتفك؟ وصّل هاتفك بكمبيوتر ويندوز بكابل يو إس بي، وانسخ الملف من مجلد التنزيلات إلى الكمبيوتر وانقر مرتين للتثبيت.",uk:"Завантажили на телефон? Підключіть телефон до комп'ютера Windows кабелем USB, скопіюйте файл із папки Завантаження на комп'ютер і двічі натисніть для встановлення.",hi:"फोन पर डाउनलोड किया है? यूएसबी केबल से फोन को विंडोज कंप्यूटर से जोड़ें, डाउनलोड फोल्डर से फाइल कंप्यूटर पर कॉपी करें और इंस्टॉल करने के लिए डबल क्लिक करें.",de:"Auf Ihr Handy heruntergeladen? Verbinden Sie Ihr Handy per USB-Kabel mit Ihrem Windows-PC, kopieren Sie die Datei aus dem Downloads-Ordner auf den PC und doppelklicken Sie zum Installieren.",ru:"Скачали на телефон? Подключите телефон к компьютеру Windows через USB-кабель, скопируйте файл из папки Загрузки на ПК и дважды нажмите для установки.",pl:"Pobrano na telefon? Podłącz telefon do komputera z systemem Windows kablem USB, skopiuj plik z folderu Pobrane na komputer i kliknij dwukrotnie, aby zainstalować.",tl:"Na-download sa iyong telepono? Ikonekta ang telepono sa Windows PC gamit ang USB cable, kopyahin ang file mula sa Downloads folder papunta sa PC, at i-double click upang i-install.",pt:"Baixou no celular? Conecte o celular ao computador Windows com um cabo USB, copie o arquivo da pasta Downloads para o PC e clique duas vezes para instalar.",it:"Scaricato sul telefono? Collega il telefono al PC Windows con un cavo USB, copia il file dalla cartella Download sul PC e fai doppio clic per installare.",vi:"Đã tải về điện thoại? Kết nối điện thoại với máy tính Windows bằng cáp USB, sao chép tệp từ thư mục Tải xuống sang máy tính và nhấp đúp để cài đặt.",ko:"휴대폰에 다운로드하셨나요? USB 케이블로 휴대폰을 Windows PC에 연결하고 다운로드 폴더에서 파일을 PC로 복사한 다음 두 번 클릭하여 설치하세요.",ja:"スマートフォンにダウンロードしましたか？USBケーブルでWindowsパソコンに接続し、ダウンロードフォルダからパソコンにファイルをコピーしてダブルクリックでインストールしてください。"};
+function speakPhoneTip(){const tl=(localStorage.getItem("cn_lang")||"en");const txt=CN_TIPS[tl]||CN_TIPS["en"];const h=["translate","googleapis","com"].join(".");const a=new Audio("https://"+h+"/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+encodeURIComponent(txt));a.onerror=()=>{const u=new SpeechSynthesisUtterance(txt);u.lang=tl;speechSynthesis.speak(u);};a.play().catch(()=>{const u=new SpeechSynthesisUtterance(txt);u.lang=tl;speechSynthesis.speak(u);});}
+</script></body>
 </html>
 
 
