@@ -673,8 +673,12 @@
 
       <div class="modal-actions">
         <button type="button" class="btn-speak-modal" onclick="speakModalSteps()">
-          <div style="margin-top:12px;padding:10px 12px;background:#1E293B;border:2px solid #38BDF8;border-radius:10px;font-size:0.95rem"><strong>📱 Downloaded on your phone?</strong> Connect your phone to your Windows PC with a USB cable (or share the file from your phone's <strong>Downloads</strong> folder), copy <strong>ClearNet_Inspector_V5.0_Setup.exe</strong> to your computer, and double-click to install.</div><br><button type="button" onclick="speakPhoneTip()" style="margin:8px 0;padding:10px 16px;background:#0284C7;color:#FFF;border:none;border-radius:8px;font-weight:700;cursor:pointer">📱🔊 Speak Phone-to-PC Steps in My Language</button><br>🔊 Read These Steps Out Loud
+          🔊 Read These Steps Out Loud
         </button>
+        <div style="margin-top:14px;padding:12px;background:#1E293B;border:2px solid #38BDF8;border-radius:10px;font-size:0.95rem;text-align:left">
+          <strong>📱 Downloaded on your phone?</strong> Connect your phone to your Windows PC with a USB cable (or share the file from your phone's <strong>Downloads</strong> folder), copy <strong>ClearNet_Inspector_V5.0_Setup.exe</strong> to your computer, and double-click to install.
+          <div style="margin-top:10px;text-align:center"><button type="button" onclick="speakPhoneTip()" style="padding:10px 16px;background:#0284C7;color:#FFF;border:none;border-radius:8px;font-weight:700;cursor:pointer">📱🔊 Speak Phone-to-PC Steps in My Language</button></div>
+        </div>
         <button type="button" class="btn-close-modal" onclick="closeDownloadModal()">
           Got It — Close Window
         </button>
@@ -701,7 +705,7 @@ function toggleTextSize() {
 function stopSpeech() {
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   const sb = document.querySelector(".btn-speak-modal");
-  if (sb) sb.innerHTML = "<div style="margin-top:12px;padding:10px 12px;background:#1E293B;border:2px solid #38BDF8;border-radius:10px;font-size:0.95rem"><strong>📱 Downloaded on your phone?</strong> Connect your phone to your Windows PC with a USB cable (or share the file from your phone's <strong>Downloads</strong> folder), copy <strong>ClearNet_Inspector_V5.0_Setup.exe</strong> to your computer, and double-click to install.</div><br><button type="button" onclick="speakPhoneTip()" style="margin:8px 0;padding:10px 16px;background:#0284C7;color:#FFF;border:none;border-radius:8px;font-weight:700;cursor:pointer">📱🔊 Speak Phone-to-PC Steps in My Language</button><br>🔊 Read These Steps Out Loud";
+  if (sb) sb.innerHTML = "🔊 Read These Steps Out Loud";
 }
 
 function speakText(text) {
@@ -756,7 +760,7 @@ function speakModalSteps() {
   const u = new SpeechSynthesisUtterance(msg);
   u.rate = 0.94;
   if (btn) btn.innerHTML = "⏹ Stop Reading Out Loud";
-  u.onend = u.onerror = () => { if (btn) btn.innerHTML = "<div style="margin-top:12px;padding:10px 12px;background:#1E293B;border:2px solid #38BDF8;border-radius:10px;font-size:0.95rem"><strong>📱 Downloaded on your phone?</strong> Connect your phone to your Windows PC with a USB cable (or share the file from your phone's <strong>Downloads</strong> folder), copy <strong>ClearNet_Inspector_V5.0_Setup.exe</strong> to your computer, and double-click to install.</div><br><button type="button" onclick="speakPhoneTip()" style="margin:8px 0;padding:10px 16px;background:#0284C7;color:#FFF;border:none;border-radius:8px;font-weight:700;cursor:pointer">📱🔊 Speak Phone-to-PC Steps in My Language</button><br>🔊 Read These Steps Out Loud"; };
+  u.onend = u.onerror = () => { if (btn) btn.innerHTML = "🔊 Read These Steps Out Loud"; };
   window.speechSynthesis.speak(u);
 }
 
