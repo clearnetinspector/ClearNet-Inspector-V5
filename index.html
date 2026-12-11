@@ -578,13 +578,13 @@
       <div class="pdf-row" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:100%;">
         <div style="background:#0f172a;border:1px solid #334155;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
           <span style="font-weight:700;color:#f8fafc;">&#128196; Senior &amp; Family Guide:</span>
-          <a class="pdf-action-btn" href="ClearNet_V5_Senior_Accessibility_Brochure.pdf" target="_blank" rel="noopener noreferrer">&#128065; View on Screen</a>
-          <a class="pdf-action-btn" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Senior_Accessibility_Brochure.pdf" download>&#11015; Download PDF</a>
+          <a class="pdf-action-btn" href="ClearNet_V5_Senior_Accessibility_Brochure.pdf" onclick="return openLocalizedGuide(event,'senior','view')" target="_blank" rel="noopener noreferrer">&#128065; View on Screen</a>
+          <a class="pdf-action-btn" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Senior_Accessibility_Brochure.pdf" onclick="return openLocalizedGuide(event,'senior','download')" download>&#11015; Download PDF</a>
         </div>
         <div style="background:#0f172a;border:1px solid #334155;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
           <span style="font-weight:700;color:#f8fafc;">&#128737; Technical Safety Brief:</span>
-          <a class="pdf-action-btn" href="ClearNet_V5_Technical_Architecture_Brief.pdf" target="_blank" rel="noopener noreferrer">&#128065; View on Screen</a>
-          <a class="pdf-action-btn" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Technical_Architecture_Brief.pdf" download>&#11015; Download PDF</a>
+          <a class="pdf-action-btn" href="ClearNet_V5_Technical_Architecture_Brief.pdf" onclick="return openLocalizedGuide(event,'brief','view')" target="_blank" rel="noopener noreferrer">&#128065; View on Screen</a>
+          <a class="pdf-action-btn" href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Technical_Architecture_Brief.pdf" onclick="return openLocalizedGuide(event,'brief','download')" download>&#11015; Download PDF</a>
         </div>
       </div>
     </main>
@@ -845,6 +845,18 @@ window.addEventListener("pageshow",(e)=>{
   sc.src="https://"+host+"/translate_a/element.js?cb=googleTranslateElementInit";
   document.body.appendChild(sc);
 })();
+</script>
+<script>
+function openLocalizedGuide(e, type, mode){
+  let tl = "en";
+  try { tl = sessionStorage.getItem("cn_lang") || "en"; } catch(err) {}
+  if(!tl || tl === "en") return true; // Keep normal English PDF behavior
+  e.preventDefault();
+  const page = (type === "senior") ? "senior-guide.html" : "safety-brief.html";
+  const url = page + "?lang=" + encodeURIComponent(tl) + (mode === "download" ? "&print=1" : "");
+  window.open(url, "_blank", "noopener,noreferrer");
+  return false;
+}
 </script>
 </body>
 </html>
