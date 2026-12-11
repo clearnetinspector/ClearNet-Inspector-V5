@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -781,7 +781,7 @@ const CN_UI={
 };
 function applyPageLang(tl){const u=CN_UI[tl];if(!u)return;const s=document.querySelector(".subtitle,.hero-sub,header p");if(s)s.textContent=u.sub;const d=document.querySelector(".btn-download-main");if(d)d.textContent=u.dl;const p=document.querySelector(".pdf-btn-link");if(p)p.textContent=u.pdf;}
 let cnAud=new Audio(),cnQ=[],cnSpeaking=false;cnAud.referrerPolicy="no-referrer";
-window.addEventListener("DOMContentLoaded",()=>{try{const saved='en';const sel=document.getElementById("selPhoneLang");if(saved&&sel&&CN_TIPS[saved])sel.value=saved;if(saved)applyPageLang(saved);}catch(e){}});
+window.addEventListener("DOMContentLoaded",()=>{try{const saved='en';const sel=document.getElementById("selPhoneLang");if(saved&&sel&&CN_TIPS[saved])sel.value=saved;}catch(e){}});
 function stopPhoneTip(){if(typeof stopSpeech==="function")stopSpeech();else speechSynthesis.cancel();cnQ=[];cnAud.pause();cnAud.currentTime=0;cnSpeaking=false;const b=document.getElementById("btnPhoneTip");if(b)b.textContent="📱🔊 Speak Phone-to-PC Steps";}
 function fallbackSys(tl,txt){const u=new SpeechSynthesisUtterance(txt);u.lang=tl;u.rate=0.95;u.onend=()=>stopPhoneTip();u.onerror=()=>stopPhoneTip();speechSynthesis.speak(u);}
 function speakPhoneTip(){
@@ -795,7 +795,24 @@ function speakPhoneTip(){
   const next=()=>{if(!cnQ.length||!cnSpeaking){stopPhoneTip();return;}const s=encodeURIComponent(cnQ.shift());cnAud.src="https://"+h+"/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+s;cnAud.onended=next;cnAud.onerror=()=>fallbackSys(tl,txt);cnAud.play().catch(()=>fallbackSys(tl,txt));};
   next();
 }
-</script><script>window.addEventListener("pageshow",()=>{try{const s=localStorage.getItem("cn_lang");if(s){const sel=document.getElementById("selPhoneLang");if(sel&&CN_TIPS[s])sel.value=s;applyPageLang(s);}}catch(e){}});</script>
+</script><div id="google_translate_element" style="display:none"></div>
+<style>.goog-te-banner-frame.skiptranslate,body>.skiptranslate{display:none!important}body{top:0!important}</style>
+<script>
+function setGoogLang(tl){
+  try{localStorage.setItem("cn_lang",tl);}catch(e){}
+  const val=(!tl||tl==="en")?"":"/en/"+tl;
+  document.cookie="googtrans="+val+";path=/";
+  document.cookie="googtrans="+val+";path=/;domain="+location.hostname;
+  const sel=document.querySelector(".goog-te-combo");
+  if(sel){sel.value=(!tl||tl==="en")?"":tl;sel.dispatchEvent(new Event("change"));}
+}
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");
+  setTimeout(()=>{try{const s=localStorage.getItem("cn_lang");if(s&&s!=="en")setGoogLang(s);}catch(e){}},600);
+}
+window.addEventListener("pageshow",()=>{try{const s=localStorage.getItem("cn_lang");if(s)setGoogLang(s);}catch(e){}});
+</script>
+<script src="https://google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
 

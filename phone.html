@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClearNet Inspector — Cellphone Download Guide</title><style>
 body{margin:0;padding:16px;font-family:'Segoe UI',Arial,sans-serif;background:#0B1220;color:#FFF;line-height:1.5}
 .wrap{max-width:680px;margin:0 auto}.card{background:#111C33;border:3px solid #2DD4BF;border-radius:16px;padding:18px;margin-bottom:16px}
@@ -58,8 +58,25 @@ Object.assign(TR,{
 const P_TXT={en:"Tap the green button below to save the Windows installer into your phone's Downloads folder:",fr:"Appuyez sur le bouton vert ci-dessous pour enregistrer l'installateur Windows dans le dossier Téléchargements de votre téléphone :",es:"Toque el botón verde a continuación para guardar el instalador de Windows en la carpeta Descargas de su teléfono:","zh-CN":"点击下方的绿色按钮，将 Windows 安装程序保存到手机的下载文件夹中：",ar:"اضغط على الزر الأخضر أدناه لحفظ برنامج تثبيت ويندوز في مجلد التنزيلات بهاتفك:",uk:"Натисніть зелену кнопку нижче, щоб зберегти інсталятор Windows у папку Завантаження на вашому телефоні:",hi:"अपने फोन के डाउनलोड फोल्डर में विंडोज इंस्टॉलर सेव करने के लिए नीचे हरे बटन पर टैप करें:",de:"Tippen Sie unten auf die grüne Schaltfläche, um das Windows-Installationsprogramm im Downloads-Ordner Ihres Handys zu speichern:",ru:"Нажмите зеленую кнопку ниже, чтобы сохранить установщик Windows в папку Загрузки на вашем телефоне:",pl:"Dotknij zielonego przycisku poniżej, aby zapisać instalator systemu Windows w folderze Pobrane na telefonie:",tl:"I-tap ang berdeng button sa ibaba upang i-save ang Windows installer sa Downloads folder ng iyong telepono:",pt:"Toque no botão verde abaixo para salvar o instalador do Windows na pasta Downloads do seu celular:",it:"Tocca il pulsante verde qui sotto per salvare il programma di installazione di Windows nella cartella Download del tuo telefono:",vi:"Nhấn vào nút màu xanh lá bên dưới để lưu trình cài đặt Windows vào thư mục Tải xuống trên điện thoại của bạn:",ko:"아래 녹색 버튼을 눌러 Windows 설치 프로그램을 휴대폰의 다운로드 폴더에 저장하세요:",ja:"下の緑色のボタンをタップして、Windows インストーラーをスマートフォンのダウンロードフォルダに保存してください："};
 function applyTr(tl){const ps=document.getElementById("pSub");if(ps)ps.textContent=P_TXT[tl]||P_TXT.en;const t=TR[tl]||TR.en;document.querySelector("h1").textContent=t.h1;document.querySelector(".trust").textContent=t.tr;const b=document.getElementById("btnSpk");if(b&&!spk)b.textContent=t.spk;const h2s=document.querySelectorAll("h2");if(h2s[0])h2s[0].textContent=t.s1;if(h2s[1])h2s[1].textContent=t.s2;const dl=document.getElementById("btnDl");if(dl)dl.textContent=t.dl;const sts=document.querySelectorAll(".step");if(sts[0])sts[0].textContent=t.st1;if(sts[1])sts[1].textContent=t.st2;if(sts[2])sts[2].textContent=t.st3;const bk=document.querySelector("a.bk");if(bk)bk.textContent=t.bk;}
 const qp=new URLSearchParams(location.search).get("lang");if(qp&&TR[qp])sel.value=qp;
-sel.addEventListener("change",()=>{try{localStorage.setItem("cn_lang",sel.value);}catch(e){}applyTr(sel.value);});applyTr(sel.value);
-</script><script>window.addEventListener("pageshow",()=>{try{const s=localStorage.getItem("cn_lang");if(s&&L.some(x=>x[0]===s)){sel.value=s;applyTr(s);}}catch(e){}});</script>
+sel.addEventListener("change",()=>{try{localStorage.setItem("cn_lang",sel.value);}catch(e){}applyTr(sel.value);if(typeof setGoogLang==="function")setGoogLang(sel.value);});applyTr(sel.value);if(typeof setGoogLang==="function")setGoogLang(sel.value);
+</script><div id="google_translate_element" style="display:none"></div>
+<style>.goog-te-banner-frame.skiptranslate,body>.skiptranslate{display:none!important}body{top:0!important}</style>
+<script>
+function setGoogLang(tl){
+  try{localStorage.setItem("cn_lang",tl);}catch(e){}
+  const val=(!tl||tl==="en")?"":"/en/"+tl;
+  document.cookie="googtrans="+val+";path=/";
+  document.cookie="googtrans="+val+";path=/;domain="+location.hostname;
+  const sel=document.querySelector(".goog-te-combo");
+  if(sel){sel.value=(!tl||tl==="en")?"":tl;sel.dispatchEvent(new Event("change"));}
+}
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");
+  setTimeout(()=>{try{const s=localStorage.getItem("cn_lang");if(s&&s!=="en")setGoogLang(s);}catch(e){}},600);
+}
+window.addEventListener("pageshow",()=>{try{const s=localStorage.getItem("cn_lang");if(s)setGoogLang(s);}catch(e){}});
+</script>
+<script src="https://google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body></html>
 
 
