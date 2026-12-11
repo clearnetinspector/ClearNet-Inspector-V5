@@ -23,7 +23,7 @@ a.dl{display:inline-block;margin-top:18px;background:#16A34A;color:#FFF;text-dec
 <div class="trust">✓ OFFICIAL SECURE PAGE • 100% FREE • NO PASSWORDS OR PAYMENTS EVER</div>
 <p id="inst" style="font-size:20px;line-height:1.4">Tap your language flag below to hear what ClearNet Inspector V5 does for your Windows computer.</p>
 <div id="now">Tap any language flag below</div>
-<button type="button" style="background:#16a34a!important;color:#ffffff!important;border:2px solid #ffffff!important;border-radius:12px;padding:12px 18px;font-size:17px;font-weight:900;cursor:pointer;margin-bottom:8px;width:100%;" onclick="const first=document.querySelector('#langs button');if(first)first.click();">&#128266; Play English Voice</button>
+<button type="button" style="background:#16a34a!important;color:#ffffff!important;border:2px solid #ffffff!important;border-radius:12px;padding:12px 18px;font-size:17px;font-weight:900;cursor:pointer;margin-bottom:8px;width:100%;" onclick="const cur=(sessionStorage.getItem("cn_lang")||"en");const btns=[...document.querySelectorAll("#langs button")];const match=btns.find(x=>x.outerHTML.includes("'"+cur+"'"))||btns[0];if(match)match.click();">&#128266; Play Voice</button>
 <button class="stop" style="background:#dc2626!important;color:#ffffff!important;border:2px solid #ffffff!important;font-weight:900!important;" onclick="stopAll()">&#9209; Stop Voice</button></div>
 <div class="grid" id="langs"></div>
 <a class="dl" href="phone.html">⬇ Go to Free Windows 10 &amp; 11 Download Page</a></div><script>
@@ -94,7 +94,7 @@ function speak(label,tl,txt){
     try{
       const prev = sessionStorage.getItem("cn_lang");
       sessionStorage.setItem("cn_lang","en");
-      document.cookie = "googtrans=/en/en; path=/";
+      if(typeof clearGoogCookie==="function")clearGoogCookie();
       document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
       if(prev && prev!=="en"){ location.reload(); return; }
     }catch(e){}
@@ -151,6 +151,7 @@ window.addEventListener("pageshow",(e)=>{
   document.body.appendChild(sc);
 })();
 </script>
+<script>function clearGoogCookie(){const h=location.hostname,p=h.split(".").slice(-2).join(".");["","domain="+h,"domain=."+h,"domain=."+p].forEach(d=>{document.cookie="googtrans=/en/en;path=/"+(d?";"+d:"");document.cookie="googtrans=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/"+(d?";"+d:"");});}</script>
 </body></html>
 
 
