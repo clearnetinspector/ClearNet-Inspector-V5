@@ -717,8 +717,8 @@ function syncGuideLinks(tl){
     bd.href="https://github.com/clearnetinspector/ClearNet-Inspector-V5/releases/download/v5.0.0/ClearNet_V5_Technical_Architecture_Brief.pdf";
     bd.removeAttribute("download");
   } else {
-    const sg = "pdfs/Senior_Guide_" + tl + ".pdf";
-    const sb = "pdfs/Safety_Brief_" + tl + ".pdf";
+    const sg = "pdfs/Senior_Guide_" + tl + ".pdf?v=2";
+    const sb = "pdfs/Safety_Brief_" + tl + ".pdf?v=2";
     sv.href = sg; sd.href = sg; sd.setAttribute("download", "Senior_Guide_" + tl + ".pdf");
     bv.href = sb; bd.href = sb; bd.setAttribute("download", "Safety_Brief_" + tl + ".pdf");
   }
@@ -766,7 +766,7 @@ function openLocalizedGuide(e, type, mode){
   try { tl = sessionStorage.getItem("cn_lang") || "en"; } catch(err) {}
   if(!tl || tl === "en") return true;
   e.preventDefault();
-  const file = (type === "senior") ? ("pdfs/Senior_Guide_" + tl + ".pdf") : ("pdfs/Safety_Brief_" + tl + ".pdf");
+  const file = (type === "senior") ? ("pdfs/Senior_Guide_" + tl + ".pdf?v=2") : ("pdfs/Safety_Brief_" + tl + ".pdf?v=2");
   if(mode === "download"){
     const a = document.createElement("a");
     a.href = file; a.download = file.split("/").pop();
