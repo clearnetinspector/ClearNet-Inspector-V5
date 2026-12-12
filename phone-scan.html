@@ -3,32 +3,64 @@
 <link rel="icon" type="image/png" href="favicon.png?v=6"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b1220;color:#e2e8f0;font-family:'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.5}
-.wrap{max-width:680px;margin:0 auto;padding:14px}.card{background:#111c33;border:2px solid #0ea5e9;border-radius:16px;padding:18px;margin-bottom:14px}
-.top-nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.nav-btn{background:#090e1a;color:#38bdf8;border:2px solid #38bdf8;border-radius:10px;padding:9px 14px;font-weight:800;font-size:15px;text-decoration:none}
+.wrap{max-width:680px;margin:0 auto;padding:12px}.card{background:#111c33;border:2px solid #0ea5e9;border-radius:16px;padding:16px;margin-bottom:14px}
+.top-nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.nav-btn{background:#090e1a;color:#38bdf8;border:2px solid #38bdf8;border-radius:10px;padding:9px 14px;font-weight:800;font-size:15px;text-decoration:none}
 .trust{background:#064e3b;border:2px solid #10b981;color:#ecfdf5;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;text-align:center;margin-bottom:14px}
-.hdr{display:flex;align-items:center;gap:14px;margin-bottom:14px}.shield{width:64px;height:64px;object-fit:contain;flex-shrink:0}h1{margin:0;font-size:22px;color:#ffffff}
-.vbtn{width:100%;padding:14px;border-radius:12px;border:2px solid #ffffff;font-size:18px;font-weight:900;cursor:pointer;margin-bottom:10px;color:#ffffff;background:#16a34a}.vbtn.stop{background:#dc2626}
-.os-card{background:#131f38;border:2px solid #10b981;border-radius:14px;padding:16px;margin-bottom:14px}.os-card.ios{border-color:#38bdf8}
-.os-title{font-size:19px;font-weight:900;color:#34d399;margin-bottom:8px}.os-card.ios .os-title{color:#38bdf8}
-ol{margin:0;padding-left:22px}li{margin-bottom:8px;font-size:16.5px}.note{background:#090e1a;border:1.5px solid #f59e0b;border-radius:12px;padding:14px;color:#fde68a;font-size:15px}
+.hdr{display:flex;align-items:center;gap:14px;margin-bottom:14px}.shield{width:62px;height:62px;object-fit:contain;flex-shrink:0}h1{margin:0;font-size:21px;color:#ffffff}
+.vbtn{width:100%;padding:13px;border-radius:12px;border:2px solid #ffffff;font-size:17px;font-weight:900;cursor:pointer;margin-bottom:10px;color:#ffffff;background:#16a34a}.vbtn.stop{background:#dc2626}
+.os-card{background:#131f38;border:2px solid #10b981;border-radius:14px;padding:15px;margin-bottom:14px}.os-card.ios{border-color:#38bdf8}
+.os-title{font-size:19px;font-weight:900;color:#34d399;margin-bottom:10px}.os-card.ios .os-title{color:#38bdf8}
+.launch-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:14px 16px;border-radius:13px;border:2px solid #ecfdf5;background:linear-gradient(180deg,#059669,#065f46);color:#ffffff;font-size:17.5px;font-weight:900;text-decoration:none;cursor:pointer;margin-bottom:12px;box-shadow:0 4px 12px rgba(0,0,0,0.4);text-align:left}
+.launch-btn.blue{border-color:#e0f2fe;background:linear-gradient(180deg,#0284c7,#075985)}
+ol{margin:0;padding-left:22px}li{margin-bottom:8px;font-size:16px}.note{background:#090e1a;border:1.5px solid #f59e0b;border-radius:12px;padding:13px;color:#fde68a;font-size:14.5px}
 .goog-te-banner-frame{display:none!important}body{top:0!important}
-</style></head><body><div class="wrap"><div class="card">  <div class="top-nav"><a class="nav-btn" href="phone.html">&larr; Back to Phone Page</a><a class="nav-btn" href="index.html">&larr; Main Page</a></div>
+</style></head><body><div class="wrap"><div class="card">
+  <div class="top-nav"><a class="nav-btn" href="phone.html">&larr; Back to Phone Page</a><a class="nav-btn" href="index.html">&larr; Main Page</a></div>
   <div class="trust">&#10003; OFFICIAL SECURE PAGE &bull; 100% FREE &bull; NO EXTRA APP NEEDED</div>
-  <div class="hdr"><img class="shield" src="ClearNet.ico?v=6" alt="ClearNet Shield"><div><h1>Check Your Phone's Built-In Virus &amp; Safety Scanner</h1><div style="color:#fbbf24;font-weight:700;font-size:15px;">Free step-by-step guide for Android &amp; iPhone</div></div></div>
-  <button class="vbtn" type="button" onclick="readGuideOutLoud()">&#128266; Read Phone Check Steps Out Loud</button>
+  <div class="hdr"><img class="shield" src="ClearNet.ico?v=6" alt="ClearNet Shield"><div><h1>Check Your Phone's Built-In Virus &amp; Safety Scanner</h1><div style="color:#fbbf24;font-weight:700;font-size:15px;">1-Tap Android Launch &amp; Guided iPhone Check</div></div></div>
+  <button class="vbtn" type="button" onclick="speakSection('guideText')">&#128266; Read All Steps Out Loud</button>
   <button class="vbtn stop" type="button" onclick="window.speechSynthesis&&speechSynthesis.cancel()">&#9209; Stop Voice</button>
   <div id="guideText">
-    <div class="os-card"><div class="os-title">&#129302; Android Phones (Google Play Protect)</div><ol>
-      <li>Open the <strong>Google Play Store</strong> app on your phone.</li>
-      <li>Tap your <strong>profile picture or initial</strong> in the top-right corner.</li>
-      <li>Tap <strong>Play Protect</strong>.</li>
-      <li>Tap <strong>Scan</strong> — Google's built-in scanner will check your phone for harmful apps right away.</li>
-    </ol></div>
-    <div class="os-card ios"><div class="os-title">&#127822; iPhones (Apple Built-In Security &amp; Safety Check)</div><ol>
-      <li>Open <strong>Settings</strong> &rarr; tap <strong>General</strong> &rarr; tap <strong>Software Update</strong> to make sure Apple's latest security protections are installed.</li>
-      <li>Open <strong>Settings</strong> &rarr; scroll down and tap <strong>Privacy &amp; Security</strong>.</li>
-      <li>Tap <strong>Safety Check</strong> to review and protect who has access to your phone and accounts.</li>
-    </ol></div>
+    <div class="os-card" id="androidBox">
+      <div class="os-title">&#129302; Android Phones (Google Play Protect)</div>
+      <a class="launch-btn" href="intent:#Intent;action=com.google.android.gms.security.settings.VerifyAppsSettingsActivity;package=com.google.android.gms;S.browser_fallback_url=https%3A%2F%https://google.com%2Fstore%2Fapps;end"><svg width="36" height="40" viewBox="0 0 40 44" style="flex-shrink:0;filter:drop-shadow(0 3px 5px rgba(0,0,0,0.45))"><defs><linearGradient id="g3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="50%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs><path d="M20 2L4 9v11c0 10.5 6.8 20.1 16 23 9.2-2.9 16-12.5 16-23V9L20 2z" fill="url(#g3d)" stroke="#ecfdf5" stroke-width="1.5"/><path d="M20 4L6 10v10c0 4.5 1.5 8.8 4 12.2C11 19 15 11 28 8L20 4z" fill="rgba(255,255,255,0.22)"/><path d="M16 23l-4.5-4.5-2.2 2.2L16 27.4l13-13-2.2-2.2z" fill="#ffffff"/></svg><span>Tap Here to Open Google Play Protect Now &rarr;</span></a>
+      <ol>
+        <li>Tap the green button above to open <strong>Google Play Protect</strong> (or open the <strong>Google Play Store</strong> app and tap your <strong>profile icon</strong> at top right &rarr; <strong>Play Protect</strong>).</li>
+        <li>Tap the <strong>Scan</strong> button — your phone will check all apps for viruses right away.</li>
+      </ol>
+    </div>
+    <div class="os-card ios" id="iosBox">
+      <div class="os-title">&#127822; iPhones (Apple Built-In Security &amp; Safety Check)</div>
+      <button class="launch-btn blue" type="button" onclick="speakSection('iosBox')"><svg width="36" height="40" viewBox="0 0 40 44" style="flex-shrink:0;filter:drop-shadow(0 3px 5px rgba(0,0,0,0.45))"><defs><linearGradient id="b3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="50%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><path d="M20 2L4 9v11c0 10.5 6.8 20.1 16 23 9.2-2.9 16-12.5 16-23V9L20 2z" fill="url(#b3d)" stroke="#f0f9ff" stroke-width="1.5"/><path d="M20 4L6 10v10c0 4.5 1.5 8.8 4 12.2C11 19 15 11 28 8L20 4z" fill="rgba(255,255,255,0.22)"/><path d="M18 14h4v9h-4zm0 12h4v4h-4z" fill="#ffffff"/></svg><span>Tap Here for Guided 3-Tap iPhone Check &#128266;</span></button>
+      <ol>
+        <li>Open <strong>Settings</strong> (grey gear icon) &rarr; tap <strong>General</strong> &rarr; tap <strong>Software Update</strong> to ensure Apple's latest security protection is active.</li>
+        <li>Open <strong>Settings</strong> &rarr; tap <strong>Privacy &amp; Security</strong>.</li>
+        <li>Tap <strong>Safety Check</strong> to verify no strangers or unknown apps have access to your phone.</li>
+      </ol>
+    </div>
   </div>
-  <div class="note"><strong>Why we use your phone's built-in scanner:</strong> For your privacy and safety, no website can scan your phone's private files directly. Using the official scanner already built into Android or iPhone is 100% free, safe, and trusted.</div>
+  <div class="note"><strong>Why we use your phone's built-in scanner:</strong> For your privacy and safety, websites cannot access your phone's private files directly. Using the official scanner already built into Android or iPhone is 100% free, safe, and trusted.</div>
 </div></div>
+<div id="google_translate_element" style="display:none"></div>
+<script>
+function speakSection(id){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(document.getElementById(id).innerText);
+  u.lang = (sessionStorage.getItem("cn_lang") || "en"); u.rate = 0.90;
+  speechSynthesis.speak(u);
+}
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");
+  const l = sessionStorage.getItem("cn_lang");
+  if(l && l !== "en"){
+    let n=0; const t=setInterval(()=>{
+      const s=document.querySelector("select.goog-te-combo");
+      if(s){ s.value=l; s.dispatchEvent(new Event("change")); clearInterval(t); }
+      if(++n>30) clearInterval(t);
+    },300);
+  }
+}
+</script>
+<script src="https://https://google.com"></script>
+</body></html>
