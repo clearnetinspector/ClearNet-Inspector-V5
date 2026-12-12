@@ -14,7 +14,7 @@
 .launch-btn.blue{border-color:#e0f2fe;background:linear-gradient(180deg,#0284c7,#075985)}
 ol{margin:0;padding-left:22px}li{margin-bottom:8px;font-size:16px}.note{background:#090e1a;border:1.5px solid #f59e0b;border-radius:12px;padding:13px;color:#fde68a;font-size:14.5px}
 .goog-te-banner-frame{display:none!important}body{top:0!important}
-</style></head><body><div class="wrap"><div class="card">
+@keyframes ppPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(16,185,129,0.7);background:#f8fafc}50%{transform:scale(1.03);box-shadow:0 0 14px 4px rgba(16,185,129,0.95);background:#d1fae5}}.pp-flash{display:flex;align-items:center;gap:10px;background:#f8fafc;color:#0f172a;border:3px solid #10b981;border-radius:12px;padding:10px 14px;font-weight:900;font-size:17px;margin:8px 0;animation:ppPulse 1.4s ease-in-out 5;}</style></head><body><div class="wrap"><div class="card">
   <div class="top-nav"><a class="nav-btn" href="phone.html">&larr; Back to Phone Page</a><a class="nav-btn" href="index.html">&larr; Main Page</a></div>
   <div class="trust">&#10003; OFFICIAL SECURE PAGE &bull; 100% FREE &bull; NO EXTRA APP NEEDED</div>
   <div class="hdr"><img class="shield" src="ClearNet.ico?v=6" alt="ClearNet Shield"><div><h1>Check Your Phone's Built-In Virus &amp; Safety Scanner</h1><div style="color:#fbbf24;font-weight:700;font-size:15px;">1-Tap Android Launch &amp; Guided iPhone Check</div></div></div>
@@ -22,11 +22,13 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px;font-size:16px}.note{backgrou
   <button class="vbtn stop" type="button" onclick="window.speechSynthesis&&speechSynthesis.cancel()">&#9209; Stop Voice</button>
   <div id="guideText">
     <div class="os-card" id="androidBox">
-      <div class="os-title">&#129302; Android Phones (Google Play Protect)</div>
-      <a class="launch-btn" href="https://play.google.com/store/playprotect" target="_blank" rel="noopener"><svg width="36" height="40" viewBox="0 0 40 44" style="flex-shrink:0;filter:drop-shadow(0 3px 5px rgba(0,0,0,0.45))"><defs><linearGradient id="g3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="50%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs><path d="M20 2L4 9v11c0 10.5 6.8 20.1 16 23 9.2-2.9 16-12.5 16-23V9L20 2z" fill="url(#g3d)" stroke="#ecfdf5" stroke-width="1.5"/><path d="M20 4L6 10v10c0 4.5 1.5 8.8 4 12.2C11 19 15 11 28 8L20 4z" fill="rgba(255,255,255,0.22)"/><path d="M16 23l-4.5-4.5-2.2 2.2L16 27.4l13-13-2.2-2.2z" fill="#ffffff"/></svg><span>Tap Here to Open Play Protect Scanner &rarr;</span></a>
+            <div class="os-title">&#129302; Android Phones (Google Play Protect)</div>
+      <a class="launch-btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener"><svg width="36" height="40" viewBox="0 0 40 44" style="flex-shrink:0;filter:drop-shadow(0 3px 5px rgba(0,0,0,0.45))"><defs><linearGradient id="g3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="50%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs><path d="M20 2L4 9v11c0 10.5 6.8 20.1 16 23 9.2-2.9 16-12.5 16-23V9L20 2z" fill="url(#g3d)" stroke="#ecfdf5" stroke-width="1.5"/><path d="M20 4L6 10v10c0 4.5 1.5 8.8 4 12.2C11 19 15 11 28 8L20 4z" fill="rgba(255,255,255,0.22)"/><path d="M16 23l-4.5-4.5-2.2 2.2L16 27.4l13-13-2.2-2.2z" fill="#ffffff"/></svg><span>Tap Here to Open Google Play Store &rarr;</span></a>
+      <button class="vbtn" type="button" style="background:#0369a1;margin-bottom:12px;" onclick="speakSection('androidBox')">&#128266; Hear the 3 Taps Out Loud First</button>
       <ol>
-        <li>Tap the green button above &mdash; it jumps straight to <strong>Play Protect</strong> inside Google Play Store.</li>
-        <li>Tap the <strong>Scan</strong> button — your phone will check all apps for viruses right away.</li>
+        <li><strong>Tap the green button above</strong> to open <strong>Google Play Store</strong>.</li>
+        <li>Look at the <strong>top-right corner</strong> of the Play Store screen and tap your <strong>round profile circle</strong> (<span style="background:#1e293b;border:1.5px solid #38bdf8;border-radius:99px;padding:2px 8px;color:#38bdf8;">&#128276; &nbsp;&#128100; Tap Top-Right Circle</span>).</li>
+        <li>In the menu that opens, look for and tap this exact shield button:<div class="pp-flash"><span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:2px solid #0f172a;border-radius:6px;font-size:15px;">&#9654;</span><span>Play Protect</span></div>Then tap <strong>Scan</strong> to check your phone for viruses!</li>
       </ol>
     </div>
     <div class="os-card ios" id="iosBox">
